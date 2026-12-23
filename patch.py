@@ -475,6 +475,14 @@ def verify():
     return 0 if patched else 1
 
 
+def _finish(code):
+    """Print a closing note pointing at the backup, then pass the exit code on."""
+    if code == 0:
+        say(f"Done. Your original Arc is backed up at {BACKUP}.")
+        say("Run ./patch.py revert to restore it.")
+    return code
+
+
 def revert():
     if not BACKUP.is_dir():
         raise SystemExit(f"No backup at {BACKUP}")
@@ -515,13 +523,13 @@ def main():
             patch_bin()
             flags()
             session()
-            sys.exit(verify())
+            sys.exit(_finish(verify()))
         elif command == "patch":
             preflight(assume_yes)
             backup()
             quit_arc()
             patch_bin()
-            sys.exit(verify())
+            sys.exit(_finish(verify()))
         elif command == "flags":
             flags()
         elif command == "session":
