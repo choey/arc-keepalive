@@ -260,10 +260,12 @@ def _arc_version(app):
 
 def find_patchable_arc():
     """Return (app_path, already_patched) for the first installed Arc we can patch."""
+    say("Searching for a patchable Arc…")
     for app in _candidate_apps():
         binary = app / "Contents/MacOS/Arc"
         if not binary.exists():
             continue
+        say(f"  checking {app}…")
         slice_path = _tempfile()
         try:
             thin_arm64(binary, slice_path)
