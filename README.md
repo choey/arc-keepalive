@@ -13,13 +13,14 @@ forever after. `revert` puts the untouched original back.
 ## TL;DR — patch it in one step
 
 ```bash
-./patch.py install
+./patch.py
 ```
 
-It finds your installed Arc (in `/Applications` or `~/Applications`), prints the
-version it found, and asks you to confirm before changing anything. If no
-patchable Arc is found it errors out and touches nothing. Add `-y` to skip the
-prompt.
+`install` is the default, so bare `./patch.py` runs it (same as `./patch.py
+install`). It finds your installed Arc (in `/Applications` or `~/Applications`),
+prints the version it found, and asks you to confirm before changing anything.
+If no patchable Arc is found it errors out and touches nothing. Add `-y` to skip
+the prompt.
 
 Then open Arc. On the **first** launch macOS will ask to let Arc use a few
 keychain items (because the app is now re‑signed) — click **Always Allow**. Arc
